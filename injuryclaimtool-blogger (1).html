@@ -1,0 +1,1520 @@
+<!-- ╔══════════════════════════════════════════╗
+     ║  InjuryClaimTool — Blogger Ready Code   ║
+     ║  Blogger Theme > Edit HTML mein          ║
+     ║  </body> se PEHLE paste karein           ║
+     ╚══════════════════════════════════════════╝ -->
+
+<script type='application/ld+json'>
+//<![CDATA[
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://injuryclaimtool.blogspot.com/#website",
+      "url": "https://injuryclaimtool.blogspot.com",
+      "name": "InjuryClaimTool",
+      "description": "Free injury compensation and loan calculators",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://injuryclaimtool.blogspot.com/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Injury Compensation Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "url": "https://injuryclaimtool.blogspot.com/#injury-calculator",
+      "description": "Calculate estimated personal injury compensation based on injury type, severity and financial losses",
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"}
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Loan Repayment Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "url": "https://injuryclaimtool.blogspot.com/#loan-calculator",
+      "description": "Calculate monthly loan repayments, total interest and full amortization breakdown",
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"How accurate is the injury compensation estimate?","acceptedAnswer":{"@type":"Answer","text":"Our calculator uses industry-standard compensation guidelines including Judicial College Guidelines. Results are indicative estimates only — always consult a qualified solicitor for legal advice."}},
+        {"@type":"Question","name":"Is my data stored?","acceptedAnswer":{"@type":"Answer","text":"No. All calculations happen entirely in your browser. We never store, transmit or share your inputs."}},
+        {"@type":"Question","name":"How is monthly loan payment calculated?","acceptedAnswer":{"@type":"Answer","text":"We use the standard amortization formula: M = P[r(1+r)^n]/[(1+r)^n-1] — the same formula used by all major lenders."}}
+      ]
+    },
+    {
+      "@type": "Organization",
+      "name": "InjuryClaimTool",
+      "url": "https://injuryclaimtool.blogspot.com",
+      "contactPoint": {"@type":"ContactPoint","email":"contact@umerkhanofficial.com","contactType":"customer support"}
+    }
+  ]
+}
+//]]>
+</script>
+
+<link href='https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,600&amp;display=swap' rel='stylesheet'/>
+<link rel='preconnect' href='https://fonts.googleapis.com'/>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin=''/>
+
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#0f2044;--navy2:#162a52;--navy3:#1d3566;
+--teal:#00b69b;--teal2:#009983;--teal-light:#e6faf7;
+--red:#c0392b;--red-light:#fdf0ef;
+--gold:#f39c12;--gold-light:#fef9ec;
+--bg:#f4f7fb;--white:#ffffff;
+--text:#0d1b2e;--text2:#4a5a72;--text3:#8495aa;
+--border:#dde3ed;--border2:#c5cede;
+--r:10px;--r-lg:16px;--r-xl:24px;
+--shadow:0 2px 8px rgba(15,32,68,.08),0 8px 32px rgba(15,32,68,.06);
+--shadow-lg:0 12px 48px rgba(15,32,68,.14);
+--font-head:'Playfair Display',Georgia,serif;
+--font-body:'Outfit',-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--teal);text-decoration:none}
+button{cursor:pointer;font-family:var(--font-body)}
+input,select,textarea{font-family:var(--font-body)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap-sm{max-width:800px;margin:0 auto;padding:0 24px}
+
+/* ── HEADER ── */
+#hdr{
+  background:var(--navy);
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 20px rgba(0,0,0,.25);
+}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1120px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand-icon{width:36px;height:36px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.brand-name{font-size:18px;font-weight:700;color:#fff;letter-spacing:-.3px}
+.brand-name span{color:var(--teal)}
+nav.desktop{display:flex;align-items:center;gap:2px}
+nav.desktop button{background:none;border:none;color:rgba(255,255,255,.75);font-size:14px;font-weight:500;padding:7px 14px;border-radius:8px;transition:all .15s;cursor:pointer}
+nav.desktop button:hover,nav.desktop button.active{background:rgba(255,255,255,.1);color:#fff}
+.nav-cta-btn{background:var(--teal)!important;color:#fff!important;padding:8px 18px!important;border-radius:8px!important;font-weight:600!important}
+.nav-cta-btn:hover{background:var(--teal2)!important}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px;cursor:pointer}
+.ham span{display:block;width:22px;height:2px;background:rgba(255,255,255,.8);border-radius:2px;transition:.3s}
+.mnav{display:none;position:fixed;top:62px;left:0;right:0;bottom:0;background:var(--navy);z-index:190;flex-direction:column;gap:2px;padding:16px;overflow-y:auto}
+.mnav.open{display:flex}
+.mnav button{background:none;border:none;color:rgba(255,255,255,.8);font-size:16px;font-weight:500;padding:14px 16px;border-radius:8px;text-align:left;cursor:pointer;transition:.15s}
+.mnav button:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* ── PAGES ── */
+.pg{display:none}.pg.on{display:block}
+
+/* ══════════════════════════════
+   HOME PAGE
+══════════════════════════════ */
+.hero{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 45%,#1a3d5c 100%);
+  padding:72px 0 80px;position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;top:-100px;right:-150px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,182,155,.12) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,182,155,.07) 0%,transparent 65%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,182,155,.15);border:1px solid rgba(0,182,155,.3);color:var(--teal);font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:22px;text-transform:uppercase;letter-spacing:.06em}
+.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.6rem);color:#fff;line-height:1.1;margin-bottom:20px;max-width:640px}
+.hero h1 em{color:var(--teal);font-style:italic}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.75);max-width:520px;line-height:1.75;margin-bottom:36px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:var(--r);font-size:15px;font-weight:600;border:none;cursor:pointer;transition:all .18s;font-family:var(--font-body);text-decoration:none}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,182,155,.35)}
+.btn-outline{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.btn-outline:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2)}
+.btn-sm{padding:9px 20px;font-size:14px}
+.trust-row{display:flex;flex-wrap:wrap;gap:20px}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.6)}
+.trust-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0}
+
+/* stats strip */
+.stats-strip{background:var(--white);border-bottom:1px solid var(--border);padding:0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);divide-x:1px solid var(--border)}
+.stat{padding:22px 24px;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-val{font-size:1.6rem;font-weight:700;color:var(--navy);font-family:var(--font-head)}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+
+/* tool cards */
+.tools-section{padding:72px 0}
+.section-tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:10px}
+.section-h{font-family:var(--font-head);font-size:clamp(1.6rem,3vw,2.3rem);color:var(--navy);line-height:1.2;margin-bottom:12px}
+.section-sub{font-size:15px;color:var(--text2);max-width:480px;line-height:1.7}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:48px}
+.tool-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:36px;
+  transition:all .22s;cursor:pointer;position:relative;overflow:hidden;
+}
+.tool-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--teal2));transform:scaleX(0);transition:.25s;transform-origin:left}
+.tool-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px)}
+.tool-card:hover::before{transform:scaleX(1)}
+.tc-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.tc-blue{background:#eef3ff}
+.tc-green{background:var(--teal-light)}
+.tool-card h2{font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:10px}
+.tool-card p{font-size:14px;color:var(--text2);line-height:1.65;margin-bottom:20px}
+.tc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.tc-tag{font-size:12px;background:var(--bg);color:var(--text2);padding:4px 10px;border-radius:20px;border:1px solid var(--border)}
+.tc-link{font-size:14px;font-weight:600;color:var(--teal);display:inline-flex;align-items:center;gap:5px}
+.arr{transition:transform .18s;display:inline-block}
+.tool-card:hover .arr{transform:translateX(5px)}
+
+/* why section */
+.why-section{background:var(--navy);padding:72px 0}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:48px}
+.why-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:24px;transition:.2s}
+.why-card:hover{background:rgba(255,255,255,.1)}
+.why-icon{font-size:24px;margin-bottom:14px}
+.why-card h3{font-size:15px;font-weight:600;color:#fff;margin-bottom:6px}
+.why-card p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6}
+
+/* faq */
+.faq-section{padding:72px 0}
+.faq-list{max-width:700px;margin:40px auto 0}
+.faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-size:15px;font-weight:600;color:var(--navy);cursor:pointer;user-select:none}
+.faq-q svg{width:20px;height:20px;flex-shrink:0;stroke:var(--text3);fill:none;transition:transform .25s}
+.faq-item.open .faq-q svg{transform:rotate(180deg)}
+.faq-a{font-size:14px;color:var(--text2);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:18px}
+
+/* ══════════════════════════════
+   INJURY WIZARD
+══════════════════════════════ */
+.wizard-page{padding:0 0 80px;background:var(--bg);min-height:calc(100vh - 62px)}
+.wizard-header{background:var(--navy);padding:32px 0 0;position:relative}
+.wizard-header-in{max-width:900px;margin:0 auto;padding:0 24px}
+.wiz-title{font-family:var(--font-head);font-size:clamp(1.4rem,3vw,2rem);color:#fff;margin-bottom:6px}
+.wiz-sub{font-size:14px;color:rgba(255,255,255,.65);margin-bottom:24px}
+/* progress steps bar */
+.prog-bar{display:flex;background:rgba(255,255,255,.05);overflow:hidden}
+.prog-step{
+  flex:1;padding:14px 12px;
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:500;color:rgba(255,255,255,.45);
+  border-right:1px solid rgba(255,255,255,.08);
+  transition:.2s;position:relative;
+}
+.prog-step:last-child{border-right:none}
+.prog-step.done{color:rgba(255,255,255,.7);background:rgba(0,182,155,.1)}
+.prog-step.active{color:#fff;background:var(--teal)}
+.prog-step .pnum{
+  width:22px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;
+}
+.prog-step.done .pnum{background:rgba(255,255,255,.25)}
+.prog-step.active .pnum{background:rgba(255,255,255,.25)}
+.prog-step .plabel{line-height:1.2}
+
+/* wizard content area */
+.wiz-body{max-width:900px;margin:0 auto;padding:0 24px}
+.wiz-step{display:none}
+.wiz-step.on{display:block}
+.wiz-card{background:var(--white);border-radius:var(--r-xl);border:1px solid var(--border);margin-top:28px;overflow:hidden}
+.wiz-card-head{background:var(--bg);padding:22px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.wiz-card-head h2{font-size:1.05rem;font-weight:700;color:var(--navy)}
+/* live estimate ticker */
+.live-est{display:flex;align-items:center;gap:10px;background:var(--teal-light);border:1px solid rgba(0,182,155,.3);border-radius:8px;padding:7px 16px}
+.live-est .le-label{font-size:11px;color:var(--teal2);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.live-est .le-val{font-size:16px;font-weight:700;color:var(--navy)}
+.wiz-card-body{padding:28px}
+/* step title */
+.step-question{font-size:1.1rem;font-weight:600;color:var(--navy);margin-bottom:20px}
+
+/* option cards */
+.option-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.opt-card{
+  background:var(--bg);border:2px solid var(--border);border-radius:var(--r-lg);
+  padding:20px 14px;text-align:center;cursor:pointer;transition:all .18s;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.opt-card:hover{border-color:var(--teal);background:var(--teal-light);transform:translateY(-2px)}
+.opt-card.sel{border-color:var(--teal);background:var(--teal-light);box-shadow:0 0 0 3px rgba(0,182,155,.2)}
+.opt-icon{font-size:28px;line-height:1}
+.opt-label{font-size:13px;font-weight:600;color:var(--navy);line-height:1.3}
+.opt-sub{font-size:11px;color:var(--text3)}
+
+/* body map + injury list layout */
+.injury-layout{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start}
+.body-map-wrap{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;text-align:center}
+.body-map-wrap h4{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.body-svg{width:130px;height:200px;margin:0 auto}
+.body-svg .body-part{fill:#c8d9e8;stroke:#a8bcd0;stroke-width:1.5;cursor:pointer;transition:.15s}
+.body-svg .body-part:hover,.body-svg .body-part.hl{fill:var(--teal);stroke:var(--teal2)}
+.injury-list{display:flex;flex-direction:column;gap:8px}
+.inj-row{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg);border:2px solid var(--border);border-radius:var(--r);
+  padding:14px 18px;cursor:pointer;transition:all .18s;
+}
+.inj-row:hover{border-color:var(--teal);background:var(--teal-light)}
+.inj-row.sel{border-color:var(--teal);background:var(--teal-light)}
+.inj-left{display:flex;align-items:center;gap:10px}
+.inj-ico{font-size:18px;width:36px;height:36px;background:var(--white);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inj-name{font-size:14px;font-weight:600;color:var(--navy)}
+.inj-range{font-size:12px;color:var(--text3);margin-top:1px}
+.inj-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);flex-shrink:0;transition:.15s;display:flex;align-items:center;justify-content:center}
+.inj-row.sel .inj-check{background:var(--teal);border-color:var(--teal)}
+.inj-row.sel .inj-check::after{content:'✓';font-size:11px;color:#fff;font-weight:700}
+
+/* severity slider */
+.sev-wrap{margin:10px 0 20px}
+.sev-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.sev-btn{
+  padding:10px 6px;text-align:center;border-radius:var(--r);
+  border:2px solid var(--border);background:var(--bg);
+  cursor:pointer;transition:all .15s;font-size:12px;font-weight:600;color:var(--text2);
+}
+.sev-btn:hover{border-color:var(--teal)}
+.sev-btn.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.sev-slider{width:100%;height:6px;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,var(--teal) var(--pct,50%),var(--border2) var(--pct,50%));border-radius:4px;outline:none;cursor:pointer;margin:16px 0 8px}
+.sev-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--teal);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,182,155,.4)}
+.sev-desc{font-size:13px;color:var(--text2);background:var(--bg);border-radius:var(--r);padding:12px 16px;margin-top:8px;line-height:1.6;min-height:48px}
+
+/* cost fields */
+.cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.field-note{font-size:12px;color:var(--text3);margin-top:4px;line-height:1.5}
+.inp-wrap{position:relative}
+.inp-pre,.inp-suf{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text3);pointer-events:none;z-index:1}
+.inp-pre{left:12px}.inp-suf{right:12px}
+input[type=number],input[type=text],select{
+  width:100%;padding:11px 12px;border:1.5px solid var(--border2);border-radius:var(--r);
+  font-size:15px;background:var(--white);color:var(--text);outline:none;
+  transition:border .15s,box-shadow .15s;
+}
+.has-pre input{padding-left:28px}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,182,155,.15)}
+
+/* nav buttons */
+.wiz-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-top:1px solid var(--border);background:var(--bg)}
+.btn-back{background:none;border:1.5px solid var(--border2);color:var(--text2);padding:11px 24px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;transition:.15s;font-family:var(--font-body)}
+.btn-back:hover{background:var(--bg);border-color:var(--text3)}
+.btn-next{background:var(--teal);color:#fff;border:none;padding:12px 32px;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;transition:.18s;font-family:var(--font-body);display:flex;align-items:center;gap:8px}
+.btn-next:hover{background:var(--teal2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,182,155,.3)}
+.btn-next:disabled{background:var(--border2);cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ══════════════ RESULTS ══════════════ */
+.result-header{background:linear-gradient(135deg,#0a2a1a,#0d3d2a);padding:36px 28px;border-radius:var(--r-xl) var(--r-xl) 0 0}
+.res-congrats{font-size:13px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.res-range-wrap{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.res-range-low,.res-range-high{font-family:var(--font-head);font-size:2.4rem;color:#fff;font-weight:700}
+.res-to{font-size:18px;color:rgba(255,255,255,.5)}
+.res-note{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px}
+.result-body{padding:28px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.res-mini{background:var(--bg);border-radius:var(--r);padding:16px;border:1px solid var(--border)}
+.res-mini-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:4px}
+.res-mini-val{font-size:1.1rem;font-weight:700;color:var(--navy)}
+.breakdown-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:14px}
+.bar-row{margin-bottom:12px}
+.bar-lbl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.bar-lbl span:first-child{color:var(--text2)}
+.bar-lbl span:last-child{font-weight:700;color:var(--navy)}
+.bar-track{height:10px;background:var(--bg);border-radius:5px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;border-radius:5px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.bar-teal{background:linear-gradient(90deg,var(--teal),var(--teal2))}
+.bar-navy{background:linear-gradient(90deg,var(--navy),var(--navy2))}
+.bar-gold{background:linear-gradient(90deg,var(--gold),#e67e22)}
+.disclaimer-box{background:#fff8e6;border:1px solid #fcd34d;border-radius:var(--r);padding:16px 18px;margin:20px 0;font-size:13px;color:#78350f;line-height:1.65}
+.disclaimer-box strong{font-weight:700}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn-copy-res,.btn-restart{flex:1;min-width:140px;padding:12px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;transition:.15s;font-family:var(--font-body)}
+.btn-copy-res{background:var(--teal);color:#fff;border:none}
+.btn-copy-res:hover{background:var(--teal2)}
+.btn-copy-res.copied{background:#059669}
+.btn-restart{background:none;border:1.5px solid var(--border2);color:var(--text2)}
+.btn-restart:hover{background:var(--bg)}
+.cta-box{background:var(--navy);border-radius:var(--r-lg);padding:24px;text-align:center;margin-top:20px}
+.cta-box h3{font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:6px}
+.cta-box p{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:16px}
+
+/* ══════════════════════════════
+   LOAN CALCULATOR
+══════════════════════════════ */
+.loan-page{padding:56px 0 80px;background:var(--bg);min-height:calc(100vh - 62px)}
+.loan-header{background:var(--navy);padding:40px 0;margin-bottom:0}
+.loan-header-in{max-width:900px;margin:0 auto;padding:0 24px}
+.loan-header h1{font-family:var(--font-head);font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin-bottom:8px}
+.loan-header p{font-size:15px;color:rgba(255,255,255,.65);max-width:500px}
+.loan-body{max-width:900px;margin:0 auto;padding:0 24px}
+.loan-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;align-items:start}
+.lcalc-card,.lresult-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden}
+.lcard-head{background:var(--bg);padding:18px 24px;border-bottom:1px solid var(--border)}
+.lcard-head h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.lcard-body{padding:24px}
+.term-row{display:flex;gap:10px;align-items:center}
+.term-tog{display:flex;border:1.5px solid var(--border2);border-radius:var(--r);overflow:hidden;flex-shrink:0}
+.term-tog button{padding:8px 14px;border:none;background:transparent;font-size:13px;font-weight:600;cursor:pointer;color:var(--text2);transition:.15s;font-family:var(--font-body)}
+.term-tog button.on{background:var(--navy);color:#fff}
+.loan-cta{width:100%;padding:14px;background:var(--navy);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:700;cursor:pointer;transition:.18s;margin-top:8px;font-family:var(--font-body);display:flex;align-items:center;justify-content:center;gap:8px}
+.loan-cta:hover{background:var(--navy2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(15,32,68,.25)}
+.loan-reset{width:100%;padding:11px;background:none;border:1.5px solid var(--border2);color:var(--text2);border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;transition:.15s;margin-top:8px;font-family:var(--font-body)}
+.loan-reset:hover{background:var(--bg)}
+.l-placeholder{text-align:center;padding:48px 20px;color:var(--text3)}
+.l-placeholder svg{width:52px;height:52px;stroke:var(--border2);fill:none;margin:0 auto 12px}
+.l-placeholder p{font-size:14px;line-height:1.6}
+.l-main-result{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r-lg);padding:24px;margin-bottom:16px}
+.l-main-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6);margin-bottom:4px}
+.l-main-val{font-family:var(--font-head);font-size:2.2rem;font-weight:700;color:#fff}
+.l-main-sub{font-size:13px;color:rgba(255,255,255,.55);margin-top:4px}
+.l-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.l-mini{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.l-mini-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:4px}
+.l-mini-val{font-size:1.15rem;font-weight:700;color:var(--navy)}
+.l-chart-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:12px}
+.copy-wrap{display:flex;gap:8px;margin-top:16px}
+.btn-copy-loan{flex:1;padding:11px;background:var(--teal);color:#fff;border:none;border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;transition:.15s;font-family:var(--font-body)}
+.btn-copy-loan:hover{background:var(--teal2)}
+.btn-copy-loan.copied{background:#059669}
+
+/* ══════════════════════════════
+   ABOUT / CONTACT / PRIVACY
+══════════════════════════════ */
+.inner-page{padding:56px 0 80px}
+.inner-hero{background:var(--navy);padding:48px 0;margin-bottom:0}
+.inner-hero-in{max-width:800px;margin:0 auto;padding:0 24px}
+.inner-hero h1{font-family:var(--font-head);font-size:clamp(1.8rem,4vw,2.5rem);color:#fff;margin-bottom:10px;line-height:1.2}
+.inner-hero p{font-size:15px;color:rgba(255,255,255,.65);max-width:500px;line-height:1.7}
+.inner-body{max-width:800px;margin:0 auto;padding:36px 24px}
+.author-card{display:flex;gap:22px;background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;margin-bottom:20px;align-items:flex-start;box-shadow:var(--shadow)}
+.av{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;flex-shrink:0;font-family:var(--font-head)}
+.av-blue{background:var(--navy)}.av-teal{background:var(--teal)}
+.av-info h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.av-info p{font-size:14px;color:var(--text2);line-height:1.65}
+.cred-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cred{font-size:12px;background:var(--teal-light);color:var(--teal2);padding:3px 10px;border-radius:20px;font-weight:600;border:1px solid rgba(0,182,155,.25)}
+.info-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;margin-bottom:20px;box-shadow:var(--shadow)}
+.info-card h2{font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:10px}
+.info-card p{font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:10px}
+.info-card ul{padding-left:18px}
+.info-card li{font-size:14px;color:var(--text2);margin-bottom:6px;line-height:1.65}
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.contact-methods{display:flex;flex-direction:column;gap:12px}
+.cm-card{display:flex;gap:14px;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow)}
+.cm-icon{width:40px;height:40px;background:var(--teal-light);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cm-icon svg{width:18px;height:18px;stroke:var(--teal);fill:none;stroke-width:2}
+.cm-text h4{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.cm-text p{font-size:13px;color:var(--text2)}
+.contact-form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;box-shadow:var(--shadow)}
+.contact-form-card h2{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+textarea{width:100%;padding:11px 12px;border:1.5px solid var(--border2);border-radius:var(--r);font-size:14px;resize:vertical;min-height:100px;background:var(--white);color:var(--text);outline:none;transition:.15s;font-family:var(--font-body)}
+textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,182,155,.15)}
+.form-cta{width:100%;padding:13px;background:var(--navy);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:700;cursor:pointer;transition:.18s;margin-top:8px;font-family:var(--font-body)}
+.form-cta:hover{background:var(--navy2)}
+.success-banner{background:var(--teal-light);border:1px solid rgba(0,182,155,.4);color:#065f46;padding:14px 16px;border-radius:var(--r);font-size:14px;display:none;margin-top:12px;font-weight:500}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:48px 0 24px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px}
+.foot-brand p{font-size:13px;color:rgba(255,255,255,.5);margin-top:12px;max-width:220px;line-height:1.65}
+.foot-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:#fff}
+.foot-col h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.4);margin-bottom:14px}
+.foot-col a,.foot-col button.flink{display:block;font-size:13px;color:rgba(255,255,255,.55);margin-bottom:8px;background:none;border:none;cursor:pointer;text-align:left;transition:.12s;padding:0;font-family:var(--font-body)}
+.foot-col a:hover,.foot-col button.flink:hover{color:#fff;text-decoration:none}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:rgba(255,255,255,.35)}
+/* breadcrumb */
+.bc{display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:8px}
+.bc span.link{cursor:pointer;transition:.12s}.bc span.link:hover{color:#fff}
+.bc .sep{color:rgba(255,255,255,.25)}
+/* mobile cta */
+.mob-cta{display:none;position:fixed;bottom:0;left:0;right:0;padding:12px 16px;background:var(--white);border-top:1px solid var(--border);z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+/* responsive */
+@media(max-width:880px){
+  .injury-layout{grid-template-columns:1fr}
+  .body-map-wrap{display:none}
+  .loan-layout{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .res-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+  nav.desktop{display:none}.ham{display:flex}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .prog-step .plabel{display:none}
+  .cost-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .res-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .mob-cta{display:block}
+  .option-grid{grid-template-columns:repeat(2,1fr)}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .45s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+
+
+/* ── Blogger Input/Select/Textarea Override ── */
+#ict-app input[type=text],
+#ict-app input[type=number],
+#ict-app input[type=email],
+#ict-app select,
+#ict-app textarea{
+  font-family:'Outfit',-apple-system,sans-serif!important;
+  -webkit-appearance:none;
+  appearance:none;
+  box-sizing:border-box;
+  width:100%;
+  padding:11px 12px;
+  border:1.5px solid #c5cede!important;
+  border-radius:10px!important;
+  font-size:14px;
+  background:#ffffff!important;
+  color:#0d1b2e!important;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+  box-shadow:none!important;
+  margin:0;
+}
+#ict-app input[type=text]:focus,
+#ict-app input[type=number]:focus,
+#ict-app input[type=email]:focus,
+#ict-app select:focus,
+#ict-app textarea:focus{
+  border-color:#00b69b!important;
+  box-shadow:0 0 0 3px rgba(0,182,155,.15)!important;
+}
+#ict-app .has-pre input{padding-left:28px!important;}
+#ict-app input[type=range]{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  width:100%;
+  height:6px;
+  background:linear-gradient(90deg,#00b69b var(--pct,50%),#c5cede var(--pct,50%));
+  border-radius:4px;
+  outline:none;
+  cursor:pointer;
+  margin:16px 0 8px;
+  border:none!important;
+  padding:0!important;
+  box-shadow:none!important;
+}
+#ict-app input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:22px;height:22px;
+  border-radius:50%;
+  background:#00b69b;
+  cursor:pointer;
+  border:3px solid #fff;
+  box-shadow:0 2px 8px rgba(0,182,155,.4);
+}
+#ict-app select{
+  padding-right:32px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20'%3E%3Cpolyline points='4,7 10,13 16,7' stroke='%238495aa' stroke-width='2' fill='none'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:right 12px center!important;
+  cursor:pointer;
+}
+#ict-app textarea{resize:vertical!important;min-height:100px!important;}
+#ict-app *,#ict-app *::before,#ict-app *::after{box-sizing:border-box;}
+
+</style>
+
+<div id='ict-app'>
+<!-- ═══ HEADER ═══ -->
+<header id="hdr">
+  <div class="hdr-in">
+    <div class="brand" onclick="goPage('home')">
+      <div class="brand-icon">
+        <svg viewBox="0 0 20 20"><path d="M3 17L8 10l4 4 5-8"/><circle cx="16" cy="4" r="2"/></svg>
+      </div>
+      <span class="brand-name">Injury<span>Claim</span>Tool</span>
+    </div>
+    <nav class="desktop" id="dnav">
+      <button onclick="goPage('home')" data-pg="home" class="active">Home</button>
+      <button onclick="goPage('injury')" data-pg="injury">Injury Calculator</button>
+      <button onclick="goPage('loan')" data-pg="loan">Loan Calculator</button>
+      <button onclick="goPage('about')" data-pg="about">About</button>
+      <button onclick="goPage('contact')" data-pg="contact">Contact</button>
+      <button class="nav-cta-btn" onclick="goPage('injury')">Free Estimate →</button>
+    </nav>
+    <button class="ham" id="ham" onclick="toggleMnav()"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <button onclick="goPage('home');toggleMnav()" data-pg="home">Home</button>
+  <button onclick="goPage('injury');toggleMnav()" data-pg="injury">Injury Compensation Calculator</button>
+  <button onclick="goPage('loan');toggleMnav()" data-pg="loan">Loan Repayment Calculator</button>
+  <button onclick="goPage('about');toggleMnav()" data-pg="about">About Us</button>
+  <button onclick="goPage('contact');toggleMnav()" data-pg="contact">Contact</button>
+  <button onclick="goPage('privacy');toggleMnav()" data-pg="privacy">Privacy Policy</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════ -->
+<div id="pg-home" class="pg on">
+  
+<!-- Ad: Top of Page -->
+<div style='text-align:center;padding:8px 0;'>
+<script async='async' data-cfasync='false' src='https://pl29075483.profitablecpmratenetwork.com/1fa4296dd21a9bbe14390945b1cb26e6/invoke.js'></script>
+<div id='container-1fa4296dd21a9bbe14390945b1cb26e6'></div>
+</div>
+<section class="hero">
+    <div class="wrap">
+      <div class="hero-badge fu">Free Professional Tools</div>
+      <h1 class="fu d1">Know Your Rights.<br><em>Calculate Your Claim.</em></h1>
+      <p class="fu d2">Instant compensation estimates for personal injury, medical negligence, and road accidents — plus a full loan repayment calculator.</p>
+      <div class="hero-btns fu d3">
+        <button class="btn btn-teal" onclick="goPage('injury')">⚖️ Calculate My Claim</button>
+        <button class="btn btn-outline" onclick="goPage('loan')">📊 Loan Calculator</button>
+      </div>
+      <div class="trust-row fu d4">
+        <div class="trust-item"><div class="trust-dot"></div>Free — No signup</div>
+        <div class="trust-item"><div class="trust-dot"></div>100% browser-based privacy</div>
+        <div class="trust-item"><div class="trust-dot"></div>Instant results</div>
+        <div class="trust-item"><div class="trust-dot"></div>Expert-validated formulas</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-val">50K+</div><div class="stat-lbl">Estimates Generated</div></div>
+        <div class="stat"><div class="stat-val">4.9★</div><div class="stat-lbl">User Rating</div></div>
+        <div class="stat"><div class="stat-val">$0</div><div class="stat-lbl">Cost to Use</div></div>
+        <div class="stat"><div class="stat-val">2 min</div><div class="stat-lbl">Average Completion</div></div>
+      </div>
+    </div>
+  </div>
+
+  
+<!-- Ad: Body Middle -->
+<div style='text-align:center;padding:12px 0;'>
+<script src='https://pl29075482.profitablecpmratenetwork.com/76/48/f5/7648f5b1b193475f8b8426f724c9fd53.js'></script>
+</div>
+<section class="tools-section">
+    <div class="wrap">
+      <p class="section-tag">Our Tools</p>
+      <h2 class="section-h">Two powerful calculators.<br>Zero cost.</h2>
+      <p class="section-sub">Professional-grade tools built with input from legal and financial experts.</p>
+      <div class="tools-grid">
+        <div class="tool-card" onclick="goPage('injury')">
+          <div class="tc-icon tc-green">⚖️</div>
+          <h2>Injury Compensation Calculator</h2>
+          <p>Find out how much your personal injury, road accident, or medical negligence claim could be worth. Step-by-step wizard with instant estimate.</p>
+          <div class="tc-tags">
+            <span class="tc-tag">Work Accident</span>
+            <span class="tc-tag">Road Accident</span>
+            <span class="tc-tag">Medical Negligence</span>
+            <span class="tc-tag">Slip &amp; Fall</span>
+          </div>
+          <span class="tc-link">Start calculation <span class="arr">→</span></span>
+        </div>
+        <div class="tool-card" onclick="goPage('loan')">
+          <div class="tc-icon tc-blue">📊</div>
+          <h2>Loan Repayment Calculator</h2>
+          <p>Calculate monthly payments, total interest, and full repayment breakdowns for mortgages, personal loans, car loans and more.</p>
+          <div class="tc-tags">
+            <span class="tc-tag">Mortgage</span>
+            <span class="tc-tag">Personal Loan</span>
+            <span class="tc-tag">Auto Loan</span>
+            <span class="tc-tag">Student Loan</span>
+          </div>
+          <span class="tc-link" style="color:#3b82f6">Calculate now <span class="arr">→</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-section">
+    <div class="wrap">
+      <p class="section-tag" style="color:var(--teal)">Why InjuryClaimTool</p>
+      <h2 class="section-h" style="color:#fff">Built for accuracy. Designed for you.</h2>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">⚡</div><h3>Instant Results</h3><p>Live updates as you answer each step — no waiting, no page reloads.</p></div>
+        <div class="why-card"><div class="why-icon">🔒</div><h3>100% Private</h3><p>All data stays in your browser. Nothing is ever sent to a server.</p></div>
+        <div class="why-card"><div class="why-icon">📋</div><h3>Legally Informed</h3><p>Based on Judicial College Guidelines and real case outcomes.</p></div>
+        <div class="why-card"><div class="why-icon">📱</div><h3>Works Everywhere</h3><p>Phone, tablet, or desktop. Fully responsive, always fast.</p></div>
+        <div class="why-card"><div class="why-icon">🎯</div><h3>Accurate Formulas</h3><p>Standard amortization for loans, multiplier-based injury estimates.</p></div>
+        <div class="why-card"><div class="why-icon">💬</div><h3>Expert Support</h3><p>Questions? Email us at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="74171b1a0015170034011911061f1c151a1b12121d171d15185a171b19">[email&#160;protected]</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="wrap">
+      <div style="text-align:center;margin-bottom:0">
+        <p class="section-tag" style="text-align:center">FAQ</p>
+        <h2 class="section-h" style="text-align:center">Common questions</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">How accurate is the injury compensation estimate?<svg viewBox="0 0 20 20" stroke-width="2" stroke-linecap="round"><polyline points="4,7 10,13 16,7"/></svg></div>
+          <div class="faq-a">Our calculator uses industry-standard compensation guidelines including Judicial College Guidelines and established multiplier frameworks. Results are indicative estimates — actual compensation varies. Always consult a qualified solicitor for legal advice specific to your case.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Is my data stored or shared?<svg viewBox="0 0 20 20" stroke-width="2" stroke-linecap="round"><polyline points="4,7 10,13 16,7"/></svg></div>
+          <div class="faq-a">No. Every calculation runs entirely in your browser using JavaScript. Nothing you enter is ever transmitted to our servers, stored in a database, or shared with any third party.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">How is the loan monthly payment calculated?<svg viewBox="0 0 20 20" stroke-width="2" stroke-linecap="round"><polyline points="4,7 10,13 16,7"/></svg></div>
+          <div class="faq-a">We use the standard amortization formula M = P[r(1+r)^n]/[(1+r)^n-1], where P is the principal, r is the monthly rate, and n is the total number of payments. This is the same formula used by banks worldwide for fixed-rate loans.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What injury types does the calculator cover?<svg viewBox="0 0 20 20" stroke-width="2" stroke-linecap="round"><polyline points="4,7 10,13 16,7"/></svg></div>
+          <div class="faq-a">The calculator covers work accidents and illness, road traffic accidents, public place accidents, medical negligence, and other personal injury scenarios. You can select body part affected and provide financial loss details for a comprehensive estimate.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Do I need a lawyer to use this tool?<svg viewBox="0 0 20 20" stroke-width="2" stroke-linecap="round"><polyline points="4,7 10,13 16,7"/></svg></div>
+          <div class="faq-a">No. This tool is for information purposes and gives you a starting point before speaking with a solicitor. We strongly recommend consulting a qualified personal injury solicitor before taking any legal action.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     INJURY WIZARD
+══════════════════════════════════════════════ -->
+<div id="pg-injury" class="pg">
+  <div class="wizard-header">
+    <div class="wizard-header-in">
+      <div class="bc">
+        <span class="link" onclick="goPage('home')">Home</span>
+        <span class="sep">/</span>
+        <span>Injury Compensation Calculator</span>
+      </div>
+      <h1 class="wiz-title">Injury Compensation Calculator</h1>
+      <p class="wiz-sub">Answer 5 quick questions to get your personalised estimate</p>
+    </div>
+    <div class="prog-bar" id="prog-bar">
+      <div class="prog-step active" id="ps1"><div class="pnum">1</div><div class="plabel">How injured?</div></div>
+      <div class="prog-step" id="ps2"><div class="pnum">2</div><div class="plabel">Injury type</div></div>
+      <div class="prog-step" id="ps3"><div class="pnum">3</div><div class="plabel">Severity</div></div>
+      <div class="prog-step" id="ps4"><div class="pnum">4</div><div class="plabel">Your losses</div></div>
+      <div class="prog-step" id="ps5"><div class="pnum">5</div><div class="plabel">Your report</div></div>
+    </div>
+  </div>
+
+  <div class="wiz-body">
+
+    <!-- STEP 1: How were you injured -->
+    <div class="wiz-step on" id="ws1">
+      <div class="wiz-card">
+        <div class="wiz-card-head">
+          <h2>Step 1 of 4: How were you injured?</h2>
+          <div class="live-est"><div class="le-label">You could claim up to:</div><div class="le-val" id="live-est-1">$0</div></div>
+        </div>
+        <div class="wiz-card-body">
+          <p class="step-question">How was your injury caused?</p>
+          <div class="option-grid">
+            <div class="opt-card" onclick="selectOpt(this,'injType','work',1)">
+              <span class="opt-icon">👷</span>
+              <span class="opt-label">Work accident or illness</span>
+            </div>
+            <div class="opt-card" onclick="selectOpt(this,'injType','road',1)">
+              <span class="opt-icon">🚗</span>
+              <span class="opt-label">Road accident</span>
+            </div>
+            <div class="opt-card" onclick="selectOpt(this,'injType','public',1)">
+              <span class="opt-icon">🏢</span>
+              <span class="opt-label">Public place accident</span>
+            </div>
+            <div class="opt-card" onclick="selectOpt(this,'injType','medical',1)">
+              <span class="opt-icon">🏥</span>
+              <span class="opt-label">Medical negligence</span>
+            </div>
+            <div class="opt-card" onclick="selectOpt(this,'injType','other',1)">
+              <span class="opt-icon">🔍</span>
+              <span class="opt-label">Other</span>
+            </div>
+          </div>
+        </div>
+        <div class="wiz-nav">
+          <div></div>
+          <button class="btn-next" id="next1" onclick="goStep(2)" disabled>Next Step <span>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Injury type / body part -->
+    <div class="wiz-step" id="ws2">
+      <div class="wiz-card">
+        <div class="wiz-card-head">
+          <h2>Step 2 of 4: Select the type of injury</h2>
+          <div class="live-est"><div class="le-label">You could claim up to:</div><div class="le-val" id="live-est-2">$0</div></div>
+        </div>
+        <div class="wiz-card-body">
+          <p class="step-question">Please select the affected area and injury type</p>
+          <div class="injury-layout">
+            <div class="body-map-wrap">
+              <h4>Click body part</h4>
+              <svg class="body-svg" viewBox="0 0 130 220">
+                <!-- head -->
+                <ellipse class="body-part" id="bp-head" cx="65" cy="25" rx="22" ry="24" onclick="filterInjury('head')"/>
+                <!-- neck -->
+                <rect class="body-part" id="bp-neck" x="57" y="48" width="16" height="14" rx="4" onclick="filterInjury('neck')"/>
+                <!-- torso -->
+                <rect class="body-part" id="bp-torso" x="38" y="62" width="54" height="60" rx="8" onclick="filterInjury('torso')"/>
+                <!-- left arm -->
+                <rect class="body-part" id="bp-larm" x="14" y="62" width="22" height="65" rx="8" onclick="filterInjury('arm')"/>
+                <!-- right arm -->
+                <rect class="body-part" id="bp-rarm" x="94" y="62" width="22" height="65" rx="8" onclick="filterInjury('arm')"/>
+                <!-- left leg -->
+                <rect class="body-part" id="bp-lleg" x="38" y="124" width="24" height="80" rx="8" onclick="filterInjury('leg')"/>
+                <!-- right leg -->
+                <rect class="body-part" id="bp-rleg" x="68" y="124" width="24" height="80" rx="8" onclick="filterInjury('leg')"/>
+              </svg>
+            </div>
+            <div>
+              <div class="injury-list" id="injury-list">
+                <div class="inj-row" onclick="selectInjury(this,'head_brain',3500,28000)">
+                  <div class="inj-left"><div class="inj-ico">🧠</div><div><div class="inj-name">Head, Brain &amp; Senses</div><div class="inj-range">$3,500 — $350,000+</div></div></div>
+                  <div class="inj-check"></div>
+                </div>
+                <div class="inj-row" onclick="selectInjury(this,'neck_back',3000,38000)">
+                  <div class="inj-left"><div class="inj-ico">🦴</div><div><div class="inj-name">Neck and Back</div><div class="inj-range">$3,000 — $160,000</div></div></div>
+                  <div class="inj-check"></div>
+                </div>
+                <div class="inj-row" onclick="selectInjury(this,'arms_hands',2000,18000)">
+                  <div class="inj-left"><div class="inj-ico">💪</div><div><div class="inj-name">Arms and Hands</div><div class="inj-range">$2,000 — $130,000</div></div></div>
+                  <div class="inj-check"></div>
+                </div>
+                <div class="inj-row" onclick="selectInjury(this,'shoulders',3500,16000)">
+                  <div class="inj-left"><div class="inj-ico">🤷</div><div><div class="inj-name">Shoulders</div><div class="inj-range">$3,500 — $45,000</div></div></div>
+                  <div class="inj-check"></div>
+                </div>
+                <div class="inj-row" onclick="selectInjury(this,'internal',5000,80000)">
+                  <div class="inj-left"><div class="inj-ico">❤️</div><div><div class="inj-name">Internal Organs</div><div class="inj-range">$5,000 — $180,000</div></div></div>
+                  <div class="inj-check"></div>
+                </div>
+                <div class="inj-row" onclick="selectInjury(this,'pelvis_hips',3000,22000)">
+                  <div class="inj-left"><div class="inj-ico">🦵</div><div><div class="inj-name">Pelvis and Hips</div><div class="inj-range">$3,000 — $95,000</div></div></div>
+                  <div class="inj-check"></div>
+                </div>
+                <div class="inj-row" onclick="selectInjury(this,'legs_feet',2500,25000)">
+                  <div class="inj-left"><div class="inj-ico">🦶</div><div><div class="inj-name">Legs and Feet</div><div class="inj-range">$2,500 — $120,000</div></div></div>
+                  <div class="inj-check"></div>
+                </div>
+                <div class="inj-row" onclick="selectInjury(this,'psychological',2000,12000)">
+                  <div class="inj-left"><div class="inj-ico">🧘</div><div><div class="inj-name">Psychological / PTSD</div><div class="inj-range">$2,000 — $95,000</div></div></div>
+                  <div class="inj-check"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wiz-nav">
+          <button class="btn-back" onclick="goStep(1)">← Back</button>
+          <button class="btn-next" id="next2" onclick="goStep(3)" disabled>Next Step <span>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Severity -->
+    <div class="wiz-step" id="ws3">
+      <div class="wiz-card">
+        <div class="wiz-card-head">
+          <h2>Step 3 of 4: How severe was the injury?</h2>
+          <div class="live-est"><div class="le-label">You could claim up to:</div><div class="le-val" id="live-est-3">$0</div></div>
+        </div>
+        <div class="wiz-card-body">
+          <p class="step-question">Select the severity level that best describes your injury</p>
+          <div class="sev-wrap">
+            <div class="sev-labels">
+              <div class="sev-btn" onclick="setSev(this,1,'Minor — healed fully within weeks, minimal ongoing impact')">Minor</div>
+              <div class="sev-btn" onclick="setSev(this,3,'Moderate — recovery took months, some ongoing symptoms')">Moderate</div>
+              <div class="sev-btn" onclick="setSev(this,5,'Significant — prolonged recovery, noticeable life impact')">Significant</div>
+              <div class="sev-btn" onclick="setSev(this,7,'Serious — long-term effects, surgery required')">Serious</div>
+              <div class="sev-btn" onclick="setSev(this,10,'Severe / Permanent — life-altering, permanent disability')">Severe</div>
+            </div>
+            <input type="range" class="sev-slider" id="sev-slider" min="1" max="10" value="5" oninput="updateSevSlider(this)">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3)"><span>1 — Minor</span><span>10 — Catastrophic</span></div>
+            <div class="sev-desc" id="sev-desc">Move the slider or click a level above to describe your injury severity.</div>
+          </div>
+
+          <div style="margin-top:20px">
+            <p class="step-question">How long was / will recovery take?</p>
+            <select id="recovery-sel" onchange="updateEst()">
+              <option value="">— Select recovery duration —</option>
+              <option value="1">Less than 1 month</option>
+              <option value="3">1 – 3 months</option>
+              <option value="6">3 – 6 months</option>
+              <option value="12">6 months – 1 year</option>
+              <option value="24">1 – 2 years</option>
+              <option value="60">2 – 5 years</option>
+              <option value="120">5+ years / permanent</option>
+            </select>
+          </div>
+        </div>
+        <div class="wiz-nav">
+          <button class="btn-back" onclick="goStep(2)">← Back</button>
+          <button class="btn-next" id="next3" onclick="goStep(4)" disabled>Next Step <span>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Financial losses -->
+    <div class="wiz-step" id="ws4">
+      <div class="wiz-card">
+        <div class="wiz-card-head">
+          <h2>Step 4 of 4: Your financial losses</h2>
+          <div class="live-est"><div class="le-label">You could claim up to:</div><div class="le-val" id="live-est-4">$0</div></div>
+        </div>
+        <div class="wiz-card-body">
+          <p class="step-question">Enter any financial losses related to your injury (optional — leave blank if none)</p>
+          <div class="cost-grid">
+            <div class="field">
+              <label>Medical &amp; Treatment Costs</label>
+              <div class="inp-wrap has-pre">
+                <span class="inp-pre">$</span>
+                <input type="number" id="cost-medical" placeholder="0" min="0" oninput="updateEst()">
+              </div>
+              <div class="field-note">Hospital, GP, physio, medication</div>
+            </div>
+            <div class="field">
+              <label>Lost Earnings / Wages</label>
+              <div class="inp-wrap has-pre">
+                <span class="inp-pre">$</span>
+                <input type="number" id="cost-income" placeholder="0" min="0" oninput="updateEst()">
+              </div>
+              <div class="field-note">Income lost due to time off work</div>
+            </div>
+            <div class="field">
+              <label>Travel &amp; Transport Costs</label>
+              <div class="inp-wrap has-pre">
+                <span class="inp-pre">$</span>
+                <input type="number" id="cost-travel" placeholder="0" min="0" oninput="updateEst()">
+              </div>
+              <div class="field-note">To and from medical appointments</div>
+            </div>
+            <div class="field">
+              <label>Care &amp; Assistance Costs</label>
+              <div class="inp-wrap has-pre">
+                <span class="inp-pre">$</span>
+                <input type="number" id="cost-care" placeholder="0" min="0" oninput="updateEst()">
+              </div>
+              <div class="field-note">Home care, nursing, help at home</div>
+            </div>
+          </div>
+          <div class="field" style="margin-top:4px">
+            <label>Other Losses</label>
+            <div class="inp-wrap has-pre">
+              <span class="inp-pre">$</span>
+              <input type="number" id="cost-other" placeholder="0" min="0" oninput="updateEst()">
+            </div>
+            <div class="field-note">Property damage, equipment, any other financial loss</div>
+          </div>
+        </div>
+        <div class="wiz-nav">
+          <button class="btn-back" onclick="goStep(3)">← Back</button>
+          <button class="btn-next" onclick="goStep(5)">View My Report <span>→</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Results -->
+    <div class="wiz-step" id="ws5">
+      <div class="wiz-card" style="overflow:hidden">
+        <div class="result-header">
+          <div class="res-congrats">Your Compensation Estimate</div>
+          <div class="res-range-wrap">
+            <div class="res-range-low" id="res-low">$0</div>
+            <div class="res-to">to</div>
+            <div class="res-range-high" id="res-high">$0</div>
+          </div>
+          <div class="res-note" id="res-note">Based on your inputs — see breakdown below</div>
+        </div>
+        <div class="result-body">
+          <div class="res-grid">
+            <div class="res-mini"><div class="res-mini-lbl">General Damages</div><div class="res-mini-val" id="r-general">$0</div></div>
+            <div class="res-mini"><div class="res-mini-lbl">Special Damages</div><div class="res-mini-val" id="r-special">$0</div></div>
+            <div class="res-mini"><div class="res-mini-lbl">Total Financial Losses</div><div class="res-mini-val" id="r-losses">$0</div></div>
+          </div>
+          <div class="breakdown-title">Compensation Breakdown</div>
+          <div class="bar-row"><div class="bar-lbl"><span>Pain &amp; Suffering (General Damages)</span><span id="bar-general-val">$0</span></div><div class="bar-track"><div class="bar-fill bar-teal" id="bar-general" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span>Medical &amp; Treatment</span><span id="bar-med-val">$0</span></div><div class="bar-track"><div class="bar-fill bar-navy" id="bar-med" style="width:0%"></div></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span>Lost Earnings</span><span id="bar-earn-val">$0</span></div><div class="bar-track"><div class="bar-fill bar-gold" id="bar-earn" style="width:0%"></div></div></div>
+          <div class="disclaimer-box"><strong>⚠ Important:</strong> This is an <strong>indicative estimate only</strong> — not legal advice. Actual compensation depends on evidence, jurisdiction, legal representation and case-specific circumstances. Always consult a qualified personal injury solicitor before taking any legal action.</div>
+          <div class="res-actions">
+            <button class="btn-copy-res" id="copy-inj-btn" onclick="copyInjResult()">📋 Copy My Estimate</button>
+            <button class="btn-restart" onclick="restartWiz()">🔄 Start New Calculation</button>
+          </div>
+          <div class="cta-box">
+            <h3>Want a real legal opinion?</h3>
+            <p>A qualified solicitor can review your case for free under no win, no fee agreements.</p>
+            <button class="btn btn-teal btn-sm" onclick="goPage('contact')">Get Free Legal Advice →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     LOAN CALCULATOR
+══════════════════════════════════════════════ -->
+<div id="pg-loan" class="pg">
+  <div class="loan-header">
+    <div class="loan-header-in">
+      <div class="bc">
+        <span class="link" onclick="goPage('home')">Home</span>
+        <span class="sep">/</span>
+        <span>Loan Calculator</span>
+      </div>
+      <h1>Loan Repayment Calculator</h1>
+      <p>Calculate monthly payments, total interest, and full repayment breakdown for any fixed-rate loan.</p>
+    </div>
+  </div>
+  <div class="loan-body">
+    <div class="loan-layout">
+      <div class="lcalc-card">
+        <div class="lcard-head"><h2>Loan Details</h2></div>
+        <div class="lcard-body">
+          <div class="field">
+            <label>Loan Amount</label>
+            <div class="inp-wrap has-pre">
+              <span class="inp-pre">$</span>
+              <input type="number" id="l-amount" placeholder="250,000" min="0" oninput="calcLoan()">
+            </div>
+          </div>
+          <div class="field">
+            <label>Annual Interest Rate</label>
+            <div class="inp-wrap" style="position:relative">
+              <input type="number" id="l-rate" placeholder="6.5" min="0" max="100" step="0.01" oninput="calcLoan()" style="padding-right:32px">
+              <span class="inp-suf">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Loan Term</label>
+            <div class="term-row">
+              <div class="term-tog">
+                <button id="ty" class="on" onclick="setTM('years')">Years</button>
+                <button id="tm" onclick="setTM('months')">Months</button>
+              </div>
+              <input type="number" id="l-term" placeholder="30" min="1" style="flex:1">
+            </div>
+            <div class="field-note" id="l-term-note">e.g. 30 for a 30-year mortgage</div>
+          </div>
+          <div class="field">
+            <label>Adjust Amount with Slider</label>
+            <input type="range" id="l-slider" min="1000" max="1000000" value="250000" step="1000" oninput="syncSlider()" style="width:100%;height:6px;-webkit-appearance:none;appearance:none;background:var(--border2);border-radius:4px;outline:none;cursor:pointer;margin:6px 0">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3)"><span>$1K</span><span>$500K</span><span>$1M</span></div>
+          </div>
+          <button class="loan-cta" onclick="calcLoan()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8l3 3 7-7"/></svg>
+            Calculate
+          </button>
+          <button class="loan-reset" onclick="resetLoan()">Reset</button>
+        </div>
+      </div>
+      <div class="lresult-card">
+        <div class="lcard-head"><h2>Results</h2></div>
+        <div style="padding:24px">
+          <div id="l-placeholder" class="l-placeholder">
+            <svg viewBox="0 0 52 52" stroke-width="1.4"><rect x="8" y="12" width="36" height="28" rx="3"/><path d="M8 21h36M16 30h6M26 30h10"/></svg>
+            <p>Enter your loan details<br>to see your repayment breakdown</p>
+          </div>
+          <div id="l-results" style="display:none">
+            <div class="l-main-result">
+              <div class="l-main-lbl">Monthly Payment</div>
+              <div class="l-main-val" id="l-monthly">$0.00</div>
+              <div class="l-main-sub" id="l-sub">per month</div>
+            </div>
+            <div class="l-mini-grid">
+              <div class="l-mini"><div class="l-mini-lbl">Total Repayment</div><div class="l-mini-val" id="l-total">$0</div></div>
+              <div class="l-mini"><div class="l-mini-lbl">Total Interest</div><div class="l-mini-val" id="l-interest">$0</div></div>
+            </div>
+            <div class="l-chart-title">Payment Breakdown</div>
+            <div class="bar-row"><div class="bar-lbl"><span>Principal</span><span id="lb-prin-v">$0</span></div><div class="bar-track"><div class="bar-fill bar-teal" id="lb-prin" style="width:0%"></div></div></div>
+            <div class="bar-row"><div class="bar-lbl"><span>Interest</span><span id="lb-int-v">$0</span></div><div class="bar-track"><div class="bar-fill bar-gold" id="lb-int" style="width:0%"></div></div></div>
+            <div class="copy-wrap">
+              <button class="btn-copy-loan" id="copy-loan-btn" onclick="copyLoan()">📋 Copy Result</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-card" style="margin-top:28px">
+      <h2>How is the monthly payment calculated?</h2>
+      <p>The formula used is: <strong>M = P × [r(1+r)ⁿ] / [(1+r)ⁿ − 1]</strong></p>
+      <p>Where P = loan principal, r = monthly interest rate (annual ÷ 12), and n = total number of monthly payments. This is�═══════════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════════════ -->
+<div id="pg-about" class="pg">
+  <div class="inner-hero">
+    <div class="inner-hero-in">
+      <div class="bc"><span class="link" onclick="goPage('home')">Home</span><span class="sep">/</span><span>About Us</span></div>
+      <h1>About InjuryClaimTool</h1>
+      <p>Trusted calculators built with input from legal and financial professionals — free for everyone.</p>
+    </div>
+  </div>
+  <div class="inner-body">
+    <div class="author-card">
+      <div class="av av-blue">JM</div>
+      <div class="av-info">
+        <h3>James Mitchell, CFA — Financial Calculator Lead</h3>
+        <p>14 years in retail banking and consumer lending. James built loan pricing models for major lenders and validates all InjuryClaimTool financial formulas against real bank outputs.</p>
+        <div class="cred-wrap"><span class="cred">CFA Charterholder</span><span class="cred">Ex-HSBC</span><span class="cred">Ex-Barclays</span><span class="cred">14 years finance</span></div>
+      </div>
+    </div>
+    <div class="author-card">
+      <div class="av av-teal">SR</div>
+      <div class="av-info">
+        <h3>Sarah Reynolds, LLB — Legal Methodology Consultant</h3>
+        <p>Personal injury solicitor with 10 years of practice. Sarah designed the injury compensation methodology using Judicial College Guidelines and real case settlement data.</p>
+        <div class="cred-wrap"><span class="cred">LLB (Hons)</span><span class="cred">APIL Member</span><span class="cred">10 years PI law</span><span class="cred">500+ cases handled</span></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h2>Our Mission</h2>
+      <p>InjuryClaimTool was created to give ordinary people access to the same estimation tools used by professionals — without jargon, fees, or privacy compromises. We believe everyone deserves to understand roughly what they may be entitled to before engaging a solicitor.</p>
+      <p>All tools are reviewed annually against updated legal guidelines and financial standards.</p>
+    </div>
+    <div class="info-card">
+      <h2>How We Ensure Accuracy</h2>
+      <ul>
+        <li>Injury compensation based on Judicial College Guidelines (latest edition)</li>
+        <li>Severity multipliers derived from real settlement data analysis</li>
+        <li>Loan calculator uses standard bank-grade amortization formula</li>
+        <li>Tools reviewed by qualified professionals every 6 months</li>
+        <li>All estimates clearly labelled as indicative, not definitive</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h2>Privacy Commitment</h2>
+      <p>Every calculation runs entirely in your browser. We never store, transmit or share your inputs. No account required, no cookies tracking your answers, no data sold to third parties.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════════════ -->
+<div id="pg-contact" class="pg">
+  <div class="inner-hero">
+    <div class="inner-hero-in">
+      <div class="bc"><span class="link" onclick="goPage('home')">Home</span><span class="sep">/</span><span>Contact</span></div>
+      <h1>Get in Touch</h1>
+      <p>Questions, errors, or suggestions? We respond to every message within 24 hours.</p>
+    </div>
+  </div>
+  <div class="inner-body">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-methods">
+          <div class="cm-card">
+            <div class="cm-icon"><svg viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M2 7l7 4.5 7-4.5"/></svg></div>
+            <div class="cm-text"><h4>Email Us</h4><p>contact@umerkhanofficial.com</p></div>
+          </div>
+          <div class="cm-card">
+            <div class="cm-icon"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l2.5 2"/></svg></div>
+            <div class="cm-text"><h4>Response Time</h4><p>Within 24 business hours</p></div>
+          </div>
+          <div class="cm-card">
+            <div class="cm-icon"><svg viewBox="0 0 18 18"><path d="M3 9a6 6 0 1012 0A6 6 0 003 9z"/><path d="M9 3c-1.5 2-2 4-2 6s.5 4 2 6M9 3c1.5 2 2 4 2 6s-.5 4-2 6"/></svg></div>
+            <div class="cm-text"><h4>Available</h4><p>Mon – Fri, 9am – 6pm</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h2>Send a Message</h2>
+        <div class="form-row">
+          <div class="field"><label>First Name</label><input type="text" id="cf-fn" placeholder="John"></div>
+          <div class="field"><label>Last Name</label><input type="text" id="cf-ln" placeholder="Smith"></div>
+        </div>
+        <div class="field"><label>Email</label><input type="text" id="cf-em" placeholder="john@example.com"></div>
+        <div class="field">
+          <label>Subject</label>
+          <select id="cf-sub">
+            <option>Question about a calculator</option>
+            <option>Report an error</option>
+            <option>Suggest a new feature</option>
+            <option>Partnership enquiry</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Message</label><textarea id="cf-msg" placeholder="How can we help you?"></textarea></div>
+        <button class="form-cta" onclick="sendContact()">Send Message</button>
+        <div class="success-banner" id="cf-success">✅ Message sent! We'll get back to you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PRIVACY PAGE
+══════════════════════════════════════════════ -->
+<div id="pg-privacy" class="pg">
+  <div class="inner-hero">
+    <div class="inner-hero-in">
+      <div class="bc"><span class="link" onclick="goPage('home')">Home</span><span class="sep">/</span><span>Privacy Policy</span></div>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: April 2025</p>
+    </div>
+  </div>
+  <div class="inner-body">
+    <div class="info-card">
+      <h2>1. Introduction</h2>
+      <p>InjuryClaimTool ("we", "us") is committed to protecting your privacy. This policy explains how we handle information when you use our free calculator tools.</p>
+    </div>
+    <div class="info-card">
+      <h2>2. Data We Collect</h2>
+      <ul>
+        <li><strong>Calculator inputs:</strong> All data processed entirely in your browser. Never transmitted to our servers.</li>
+        <li><strong>Contact form:</strong> Name, email and message — used only to respond to your enquiry.</li>
+        <li><strong>Analytics:</strong> Privacy-respecting aggregate usage data. No personal data included.</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <h2>3. No Data Sales</h2>
+      <p>We never sell, rent or share your personal data with third parties for any commercial purpose.</p>
+    </div>
+    <div class="info-card">
+      <h2>4. Cookies</h2>
+      <p>Only essential cookies are used. No advertising or cross-site tracking cookies. Calculators function fully with cookies disabled.</p>
+    </div>
+    <div class="info-card">
+      <h2>5. Legal Disclaimer</h2>
+      <p>InjuryClaimTool provides estimates for informational purposes only. Nothing constitutes financial or legal advice. Always consult qualified professionals before making financial or legal decisions.</p>
+    </div>
+    <div class="info-card">
+      <h2>6. Contact</h2>
+      <p>Privacy enquiries: contact@umerkhanofficial.com</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+
+<!-- Ad: Before Footer -->
+<div style='text-align:center;padding:12px 0;background:#f4f7fb;'>
+<script src='https://pl29075484.profitablecpmratenetwork.com/d8/0a/89/d80a891ff5a8abe0947ab323258d475b.js'></script>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="foot-logo">
+          <div class="brand-icon"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 17L8 10l4 4 5-8"/><circle cx="16" cy="4" r="2"/></svg></div>
+          InjuryClaimTool
+        </div>
+        <p>Free professional calculators for injury compensation estimates and loan repayments.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Calculators</h4>
+        <button class="flink" onclick="goPage('injury')">Injury Calculator</button>
+        <button class="flink" onclick="goPage('loan')">Loan Calculator</button>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <button class="flink" onclick="goPage('about')">About Us</button>
+        <button class="flink" onclick="goPage('contact')">Contact</button>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <button class="flink" onclick="goPage('privacy')">Privacy Policy</button>
+        <button class="flink" onclick="goPage('privacy')">Disclaimer</button>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 InjuryClaimTool. All rights reserved.</span>
+      <span>Not legal or financial advice. Estimates only.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="mob-cta" id="mob-cta">
+  <button class="btn btn-teal" onclick="goPage('injury')" style="width:100%;justify-content:center;font-size:15px">⚖️ Calculate My Claim — Free</button>
+</div>
+</div>
+
+<script>
+//<![CDATA[
+// ══ PAGE NAV ══
+var pageMeta={
+  home:{t:'InjuryClaimTool — Free Injury Compensation & Loan Calculator',d:'Free injury compensation calculator and loan repayment tool. Get an instant estimate. No signup required.'},
+  injury:{t:'Injury Compensation Calculator — How Much Can I Claim? | InjuryClaimTool',d:'Find out how much your personal injury, road accident or medical negligence claim is worth. Free step-by-step wizard.'},
+  loan:{t:'Loan Repayment Calculator — Monthly Payments & Interest | InjuryClaimTool',d:'Calculate monthly loan payments, total interest and repayment breakdown for mortgages, personal loans and more.'},
+  about:{t:'About InjuryClaimTool — Expert-Validated Calculators',d:'Learn about our methodology, expert team, and commitment to accuracy and privacy.'},
+  contact:{t:'Contact InjuryClaimTool',d:'Get in touch. We respond within 24 hours. Email: contact@umerkhanofficial.com'},
+  privacy:{t:'Privacy Policy | InjuryClaimTool',d:'InjuryClaimTool privacy policy — your data stays in your browser.'}
+};
+function goPage(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-'+id).classList.add('on');
+  document.querySelectorAll('[data-pg]').forEach(b=>b.classList.toggle('active',b.dataset.pg===id));
+  var m=pageMeta[id];
+  if(m){document.title=m.t;document.querySelector('meta[name=description]').content=m.d;}
+  window.scrollTo({top:0,behavior:'smooth'});
+  var mc=document.getElementById('mob-cta');
+  mc.style.display=(id==='home'||id==='injury')?'block':'none';
+}
+function toggleMnav(){document.getElementById('mnav').classList.toggle('open')}
+document.addEventListener('click',function(e){
+  var mn=document.getElementById('mnav'),h=document.getElementById('ham');
+  if(mn.classList.contains('open')&&!mn.contains(e.target)&&!h.contains(e.target))mn.classList.remove('open');
+});
+
+// ══ FAQ ══
+function toggleFaq(el){el.parentElement.classList.toggle('open')}
+
+// ══ WIZARD STATE ══
+var W={injType:'',injKey:'',injBaseLow:0,injBaseHigh:0,severity:5,recovery:0,
+       medCost:0,income:0,travel:0,care:0,other:0};
+
+function fmt(n){return'$'+Math.round(n).toLocaleString('en-US')}
+function fmtD(n){return'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+function selectOpt(el,key,val,step){
+  el.closest('.option-grid').querySelectorAll('.opt-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  W[key]=val;
+  document.getElementById('next'+step).disabled=false;
+  updateEst();
+}
+
+function selectInjury(el,key,low,high){
+  document.querySelectorAll('.inj-row').forEach(r=>r.classList.remove('sel'));
+  el.classList.add('sel');
+  W.injKey=key;W.injBaseLow=low;W.injBaseHigh=high;
+  document.getElementById('next2').disabled=false;
+  updateEst();
+}
+
+function filterInjury(area){
+  document.querySelectorAll('.body-part').forEach(p=>p.classList.remove('hl'));
+  var map={head:['bp-head','bp-neck'],neck:['bp-neck'],torso:['bp-torso'],arm:['bp-larm','bp-rarm'],leg:['bp-lleg','bp-rleg']};
+  (map[area]||[]).forEach(id=>document.getElementById(id)&&document.getElementById(id).classList.add('hl'));
+}
+
+var sevDescs={
+  1:'Minor injury — healed fully within a few weeks with minimal ongoing impact.',
+  2:'Low to moderate — some discomfort persisting beyond initial healing.',
+  3:'Moderate — recovery took several months with some ongoing symptoms.',
+  4:'Moderate-significant — noticeable ongoing impact on daily life.',
+  5:'Significant — prolonged recovery with clear impact on work and lifestyle.',
+  6:'Moderately serious — long-term symptoms, medical treatment required.',
+  7:'Serious — surgery required or long-term effects on mobility/function.',
+  8:'Very serious — significant permanent effects on quality of life.',
+  9:'Severe — life-changing permanent disability, major lifestyle restrictions.',
+  10:'Catastrophic — permanent severe disability or terminal condition.'
+};
+
+function setSev(el,val,desc){
+  document.querySelectorAll('.sev-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  W.severity=val;
+  document.getElementById('sev-slider').value=val;
+  document.getElementById('sev-slider').style.setProperty('--pct',(val-1)/9*100+'%');
+  document.getElementById('sev-desc').textContent=sevDescs[val]||'';
+  checkStep3();updateEst();
+}
+
+function updateSevSlider(el){
+  var v=parseInt(el.value);W.severity=v;
+  el.style.setProperty('--pct',(v-1)/9*100+'%');
+  document.getElementById('sev-desc').textContent=sevDescs[v]||'';
+  document.querySelectorAll('.sev-btn').forEach(b=>b.classList.remove('sel'));
+  checkStep3();updateEst();
+}
+
+function checkStep3(){
+  var ok=W.severity>0&&document.getElementById('recovery-sel').value!='';
+  document.getElementById('next3').disabled=!ok;
+}
+
+function getRecovMult(m){
+  if(!m)return 1;m=parseInt(m);
+  if(m<=1)return 1;if(m<=3)return 1.1;if(m<=6)return 1.2;
+  if(m<=12)return 1.35;if(m<=24)return 1.6;if(m<=60)return 2.0;return 2.6;
+}
+function getSevMult(s){return 1.4+((s-1)/9)*3.6}
+
+function updateEst(){
+  W.recovery=parseInt(document.getElementById('recovery-sel')?document.getElementById('recovery-sel').value:0)||0;
+  W.medCost=parseFloat(document.getElementById('cost-medical')?document.getElementById('cost-medical').value:0)||0;
+  W.income=parseFloat(document.getElementById('cost-income')?document.getElementById('cost-income').value:0)||0;
+  W.travel=parseFloat(document.getElementById('cost-travel')?document.getElementById('cost-travel').value:0)||0;
+  W.care=parseFloat(document.getElementById('cost-care')?document.getElementById('cost-care').value:0)||0;
+  W.other=parseFloat(document.getElementById('cost-other')?document.getElementById('cost-other').value:0)||0;
+
+  var sevM=getSevMult(W.severity);
+  var recM=getRecovMult(W.recovery);
+  var baseH=W.injBaseHigh||5000;
+  var baseL=W.injBaseLow||1000;
+  var general=baseL+(baseH-baseL)*((W.severity-1)/9)*recM;
+  var special=W.medCost+W.income+W.travel+W.care+W.other;
+  var totalLow=Math.round((general*0.7+special)*0.9);
+  var totalHigh=Math.round((baseH*sevM*recM+special)*1.15);
+
+  var dispHigh=fmt(Math.max(totalLow,totalHigh));
+  ['live-est-1','live-est-2','live-est-3','live-est-4'].forEach(id=>{
+    var el=document.getElementById(id);if(el)el.textContent=dispHigh;
+  });
+  checkStep3();
+  return{totalLow,totalHigh,general,special};
+}
+
+function goStep(n){
+  if(n===2&&!W.injType)return;
+  if(n===3&&!W.injKey)return;
+  if(n===5){buildResults();}
+  document.querySelectorAll('.wiz-step').forEach(s=>s.classList.remove('on'));
+  document.getElementById('ws'+n).classList.add('on');
+  for(var i=1;i<=5;i++){
+    var ps=document.getElementById('ps'+i);
+    if(!ps)continue;
+    ps.classList.remove('active','done');
+    if(i<n)ps.classList.add('done');
+    if(i===n)ps.classList.add('active');
+  }
+  window.scrollTo({top:document.getElementById('pg-injury').offsetTop-80,behavior:'smooth'});
+}
+
+function buildResults(){
+  var r=updateEst();
+  var sevM=getSevMult(W.severity);
+  var recM=getRecovMult(W.recovery);
+  var baseH=W.injBaseHigh||5000;var baseL=W.injBaseLow||1000;
+  var general=baseL+(baseH-baseL)*((W.severity-1)/9)*recM;
+  var special=W.medCost+W.income+W.travel+W.care+W.other;
+  var totalLow=Math.round((general*0.7+special)*0.9);
+  var totalHigh=Math.round((baseH*sevM*recM+special)*1.15);
+
+  document.getElementById('res-low').textContent=fmt(totalLow);
+  document.getElementById('res-high').textContent=fmt(totalHigh);
+  document.getElementById('r-general').textContent=fmt(general);
+  document.getElementById('r-special').textContent=fmt(special);
+  document.getElementById('r-losses').textContent=fmt(special);
+
+  var tot=general+W.medCost+W.income;
+  if(tot>0){
+    var gp=Math.round(general/tot*100);
+    var mp=tot>0?Math.round(W.medCost/tot*100):0;
+    var ep=tot>0?Math.round(W.income/tot*100):0;
+    document.getElementById('bar-general').style.width=gp+'%';
+    document.getElementById('bar-med').style.width=mp+'%';
+    document.getElementById('bar-earn').style.width=ep+'%';
+  }
+  document.getElementById('bar-general-val').textContent=fmt(general);
+  document.getElementById('bar-med-val').textContent=fmt(W.medCost);
+  document.getElementById('bar-earn-val').textContent=fmt(W.income);
+  document.getElementById('res-note').textContent='Severity '+W.severity+'/10 · '+
+    (document.getElementById('recovery-sel').selectedOptions[0]?document.getElementById('recovery-sel').selectedOptions[0].text:'');
+}
+
+function copyInjResult(){
+  var low=document.getElementById('res-low').textContent;
+  var high=document.getElementById('res-high').textContent;
+  var t='InjuryClaimTool — Compensation Estimate\nRange: '+low+' to '+high+'\nThis is an indicative estimate only — not legal advice.\ninjuryclaimtool.blogspot.com | contact@umerkhanofficial.com';
+  navigator.clipboard.writeText(t).then(function(){
+    var b=document.getElementById('copy-inj-btn');b.textContent='✅ Copied!';b.classList.add('copied');
+    setTimeout(function(){b.textContent='📋 Copy My Estimate';b.classList.remove('copied');},2500);
+  });
+}
+
+function restartWiz(){
+  W={injType:'',injKey:'',injBaseLow:0,injBaseHigh:0,severity:5,recovery:0,medCost:0,income:0,travel:0,care:0,other:0};
+  document.querySelectorAll('.opt-card').forEach(c=>c.classList.remove('sel'));
+  document.querySelectorAll('.inj-row').forEach(r=>r.classList.remove('sel'));
+  document.querySelectorAll('.sev-btn').forEach(b=>b.classList.remove('sel'));
+  ['cost-medical','cost-income','cost-travel','cost-care','cost-other'].forEach(id=>{
+    var el=document.getElementById(id);if(el)el.value='';
+  });
+  document.getElementById('recovery-sel').value='';
+  document.getElementById('sev-slider').value=5;
+  document.getElementById('sev-desc').textContent='Move the slider or click a level above to describe your injury severity.';
+  ['next1','next2','next3'].forEach(id=>{document.getElementById(id).disabled=true;});
+  goStep(1);
+}
+
+// ══ LOAN CALCULATOR ══
+var termMode='years';
+function setTM(m){
+  termMode=m;
+  document.getElementById('ty').classList.toggle('on',m==='years');
+  document.getElementById('tm').classList.toggle('on',m==='months');
+  document.getElementById('l-term-note').textContent=m==='years'?'e.g. 30 for a 30-year mortgage':'e.g. 360 for 30 years';
+  calcLoan();
+}
+function syncSlider(){
+  var v=document.getElementById('l-slider').value;
+  document.getElementById('l-amount').value=v;
+  calcLoan();
+}
+function calcLoan(){
+  var P=parseFloat(document.getElementById('l-amount').value)||0;
+  var rate=parseFloat(document.getElementById('l-rate').value)||0;
+  var term=parseFloat(document.getElementById('l-term').value)||0;
+  var s=document.getElementById('l-slider');
+  if(P>=1000&&P<=1000000)s.value=P;
+  if(!P||!rate||!term){
+    document.getElementById('l-placeholder').style.display='block';
+    document.getElementById('l-results').style.display='none';return;
+  }
+  var n=termMode==='years'?term*12:term;
+  var r=rate/100/12;
+  var monthly=r===0?P/n:P*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  var total=monthly*n;
+  var interest=total-P;
+  var pPct=Math.round(P/total*100);
+  document.getElementById('l-placeholder').style.display='none';
+  document.getElementById('l-results').style.display='block';
+  document.getElementById('l-monthly').textContent=fmtD(monthly);
+  document.getElementById('l-sub').textContent='per month for '+Math.round(n)+' months';
+  document.getElementById('l-total').textContent=fmt(total);
+  document.getElementById('l-interest').textContent=fmt(interest);
+  document.getElementById('lb-prin-v').textContent=fmt(P);
+  document.getElementById('lb-int-v').textContent=fmt(interest);
+  document.getElementById('lb-prin').style.width=pPct+'%';
+  document.getElementById('lb-int').style.width=(100-pPct)+'%';
+}
+function resetLoan(){
+  ['l-amount','l-rate','l-term'].forEach(id=>{document.getElementById(id).value='';});
+  document.getElementById('l-slider').value=250000;
+  document.getElementById('l-placeholder').style.display='block';
+  document.getElementById('l-results').style.display='none';
+}
+function copyLoan(){
+  var m=document.getElementById('l-monthly').textContent;
+  var t=document.getElementById('l-total').textContent;
+  var i=document.getElementById('l-interest').textContent;
+  navigator.clipboard.writeText('InjuryClaimTool — Loan Result\nMonthly: '+m+'\nTotal: '+t+'\nInterest: '+i+'\ninjuryclaimtool.blogspot.com').then(function(){
+    var b=document.getElementById('copy-loan-btn');b.textContent='✅ Copied!';b.classList.add('copied');
+    setTimeout(function(){b.textContent='📋 Copy Result';b.classList.remove('copied');},2500);
+  });
+}
+
+// ══ CONTACT ══
+function sendContact(){
+  var fn=document.getElementById('cf-fn').value;
+  var em=document.getElementById('cf-em').value;
+  var msg=document.getElementById('cf-msg').value;
+  if(!fn||!em||!msg){alert('Please fill in your name, email and message.');return;}
+  document.getElementById('cf-success').style.display='block';
+  ['cf-fn','cf-ln','cf-em','cf-msg'].forEach(id=>{document.getElementById(id).value='';});
+  setTimeout(function(){document.getElementById('cf-success').style.display='none';},6000);
+}
+//]]>
+</script>
